@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加微信 · ALPHA</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px 60px;
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+  }
+
+  .logo {
+    font-family: 'Inter', 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .divider-dot {
+    width: 3px;
+    height: 3px;
+    background: #ffffff44;
+    border-radius: 50%;
+    margin: 12px auto 14px;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 32px;
+    letter-spacing: 2px;
+  }
+
+  /* 二维码卡片 */
+  .qr-card {
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 14px;
+    padding: 24px 24px 20px;
+    margin-bottom: 24px;
+  }
+
+  .qr-card img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .qr-tip {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #999;
+    line-height: 1.8;
+  }
+
+  .qr-tip .highlight {
+    color: #fff;
+    font-weight: 600;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 1px 8px;
+    margin: 0 2px;
+  }
+
+  .steps {
+    text-align: left;
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 28px;
+  }
+
+  .step {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13px;
+    color: #888;
+    line-height: 2;
+  }
+
+  .step-num {
+    color: #555;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .back {
+    display: inline-block;
+    font-size: 13px;
+    color: #555;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .back:hover { color: #999; }
+
+  .footer {
+    margin-top: 28px;
+    font-size: 11px;
+    color: #222;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="logo">ALPHA</div>
+  <div class="divider-dot"></div>
+  <div class="tagline">扫码添加微信</div>
+
+  <div class="qr-card">
+    <img src="wechat-qr.jpg" alt="微信二维码">
+    <div class="qr-tip">
+      扫码添加后回复 <span class="highlight">模板</span><br>
+      免费领取《Claude Code Prompt 精选模板》
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><span class="step-num">1.</span><span>长按二维码保存图片（手机）或微信扫一扫（电脑）</span></div>
+    <div class="step"><span class="step-num">2.</span><span>微信 → 扫一扫 → 相册选择二维码</span></div>
+    <div class="step"><span class="step-num">3.</span><span>添加后回复「模板」自动领取资源</span></div>
+  </div>
+
+  <a class="back" href="index.html">← 返回主页</a>
+
+  <div class="footer">ALPHA © 2025</div>
+
+</div>
+</body>
+</html>
