@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FBF7F0">
+<title>打工人时薪看板</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+<style>
+  :root {
+    --bg: #FBF7F0;          /* 米白底 */
+    --card: #FFFFFF;
+    --ink: #40382E;         /* 主文字 */
+    --ink-2: #8C8172;       /* 次级文字 */
+    --ink-3: #B3A894;       /* 弱化文字 */
+    --line: #F0E7D8;        /* 分隔线 */
+    --accent: #F4720B;      /* 橙色点缀 */
+    --accent-deep: #C2410C; /* 深橙(小号文字可用) */
+    --accent-soft: #FFF3E6; /* 浅橙面 */
+    --track: #FCE9D8;       /* 进度条轨道:同色系浅一档 */
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(1000px 500px at 50% -10%, #FDEEDD 0%, rgba(253, 238, 221, 0) 70%);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .card {
+    background: var(--card);
+    width: 100%;
+    max-width: 620px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(24px, 5vw, 44px);
+    box-shadow: 0 20px 50px -24px rgba(196, 132, 66, 0.25);
+  }
+
+  /* 顶栏:日期 + 状态 */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .date { font-size: 14px; color: var(--ink-2); }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+  .badge.idle { color: var(--ink-2); background: #F6F1E7; }
+  .badge .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .badge.idle .dot { background: var(--ink-3); animation: none; }
+  .badge.on .dot { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+
+  /* 英雄数字:今日已赚 */
+  .hero {
+    text-align: center;
+    padding: clamp(26px, 6vw, 42px) 0 clamp(20px, 5vw, 32px);
+  }
+  .hero .label {
+    font-size: 15px;
+    color: var(--ink-2);
+    letter-spacing: 2px;
+  }
+  .hero .money {
+    margin-top: 10px;
+    font-size: clamp(52px, 15vw, 96px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums; /* 每秒跳动不抖动 */
+    letter-spacing: -0.02em;
+  }
+  .hero .money .yen { font-size: 0.5em; font-weight: 600; margin-right: 2px; }
+  .hero .quip {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-3);
+    min-height: 1.4em;
+  }
+
+  /* 下班倒计时 */
+  .countdown {
+    text-align: center;
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 18px 16px;
+  }
+  .countdown .label { font-size: 14px; color: var(--accent-deep); font-weight: 600; }
+  .countdown .time {
+    margin-top: 6px;
+    font-size: clamp(30px, 9vw, 44px);
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  /* 今日进度条(米黄轨道 + 橙色填充) */
+  .progress { margin-top: 26px; }
+  .progress .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .progress .row .name { font-size: 14px; color: var(--ink-2); }
+  .progress .row .pct { font-size: 15px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .progress .track {
+    height: 14px;
+    background: var(--track);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress .fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #FFA149, var(--accent));
+    transition: width 0.4s linear;
+  }
+
+  /* KPI 小卡 */
+  .kpis {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .kpi {
+    background: #FDFAF4;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .kpi .k-label { font-size: 12px; color: var(--ink-2); }
+  .kpi .k-value {
+    margin-top: 5px;
+    font-size: clamp(14px, 4vw, 18px);
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 设置区 */
+  .settings {
+    margin-top: 28px;
+    border-top: 1px dashed var(--line);
+    padding-top: 22px;
+  }
+  .settings h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-bottom: 14px;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%;
+    font: inherit;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    background: #FDFAF4;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 10px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(244, 114, 11, 0.15);
+  }
+  .settings .hint { margin-top: 12px; font-size: 12px; color: var(--ink-3); }
+
+  footer { margin-top: 20px; font-size: 12px; color: var(--ink-3); text-align: center; }
+
+  @media (max-width: 420px) {
+    .fields { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<main class="card">
+  <div class="topbar">
+    <span class="date" id="today"></span>
+    <span class="badge on" id="badge"><span class="dot"></span><span id="badgeText">搬砖中</span></span>
+  </div>
+
+  <section class="hero">
+    <div class="label">今日已赚(元)</div>
+    <div class="money"><span class="yen">¥</span><span id="money">0.00</span></div>
+    <div class="quip" id="quip"></div>
+  </section>
+
+  <section class="countdown">
+    <div class="label" id="cdLabel">距离下班还有</div>
+    <div class="time" id="cdTime">--:--:--</div>
+  </section>
+
+  <section class="progress">
+    <div class="row">
+      <span class="name">今日工作进度</span>
+      <span class="pct" id="pct">0.0%</span>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><div class="k-label">折算日薪</div><div class="k-value" id="kDay">--</div></div>
+    <div class="kpi"><div class="k-label">折算时薪</div><div class="k-value" id="kHour">--</div></div>
+    <div class="kpi"><div class="k-label">每秒入账</div><div class="k-value" id="kSec">--</div></div>
+  </section>
+
+  <section class="settings">
+    <h2>⚙️ 我的设置(修改后立即生效,自动保存)</h2>
+    <div class="fields">
+      <div class="field">
+        <label for="salary">月薪(元)</label>
+        <input type="number" id="salary" min="0" step="100" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="startTime">上班时间</label>
+        <input type="time" id="startTime">
+      </div>
+      <div class="field">
+        <label for="endTime">下班时间</label>
+        <input type="time" id="endTime">
+      </div>
+    </div>
+    <p class="hint">按每月 21.75 个计薪日折算日薪;下班时间早于上班时间时按跨天夜班计算。</p>
+  </section>
+</main>
+
+<footer>💪 每一秒都在变富 · 打工人时薪看板</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var DEFAULTS = { salary: 15000, start: '09:00', end: '18:00' };
+  var STORE_KEY = 'wage-dashboard-v1';
+  var PAY_DAYS = 21.75; // 法定月计薪天数
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    today: $('today'), badge: $('badge'), badgeText: $('badgeText'),
+    money: $('money'), quip: $('quip'),
+    cdLabel: $('cdLabel'), cdTime: $('cdTime'),
+    pct: $('pct'), fill: $('fill'),
+    kDay: $('kDay'), kHour: $('kHour'), kSec: $('kSec'),
+    salary: $('salary'), start: $('startTime'), end: $('endTime')
+  };
+
+  /* ---------- 设置读写 ---------- */
+  function loadSettings() {
+    var s = Object.assign({}, DEFAULTS);
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      if (typeof saved.salary === 'number' && saved.salary >= 0) s.salary = saved.salary;
+      if (/^\d{2}:\d{2}$/.test(saved.start || '')) s.start = saved.start;
+      if (/^\d{2}:\d{2}$/.test(saved.end || '')) s.end = saved.end;
+    } catch (e) { /* 忽略损坏的存储 */ }
+    return s;
+  }
+  function saveSettings() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch (e) { /* 隐私模式等 */ }
+  }
+
+  var settings = loadSettings();
+  el.salary.value = settings.salary;
+  el.start.value = settings.start;
+  el.end.value = settings.end;
+
+  function onInput() {
+    var n = parseFloat(el.salary.value);
+    settings.salary = (isFinite(n) && n >= 0) ? n : 0;
+    if (/^\d{2}:\d{2}$/.test(el.start.value)) settings.start = el.start.value;
+    if (/^\d{2}:\d{2}$/.test(el.end.value)) settings.end = el.end.value;
+    saveSettings();
+    tick();
+  }
+  el.salary.addEventListener('input', onInput);
+  el.start.addEventListener('input', onInput);
+  el.end.addEventListener('input', onInput);
+
+  /* ---------- 时间计算 ---------- */
+  function minutesOf(hhmm) {
+    var p = hhmm.split(':');
+    return (+p[0]) * 60 + (+p[1]);
+  }
+
+  // 返回当前生效的班次 {s, e},支持跨天夜班;上下班时间相同视为无效
+  function currentShift(now) {
+    var startMin = minutesOf(settings.start);
+    var endMin = minutesOf(settings.end);
+    var durMin = (endMin - startMin + 1440) % 1440;
+    if (durMin === 0) return null;
+
+    var s = new Date(now);
+    s.setHours(0, 0, 0, 0);
+    s = new Date(s.getTime() + startMin * 60000);
+    var e = new Date(s.getTime() + durMin * 60000);
+
+    // 跨天夜班:凌晨可能仍处于昨天开始的班次里
+    if (now < s) {
+      var ys = new Date(s.getTime() - 86400000);
+      var ye = new Date(e.getTime() - 86400000);
+      if (now < ye) { s = ys; e = ye; }
+    }
+    return { s: s, e: e };
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function fmtDuration(ms) {
+    var t = Math.max(0, Math.round(ms / 1000));
+    var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+    return pad(h) + ':' + pad(m) + ':' + pad(sec);
+  }
+  function fmtMoney(v) {
+    return v.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function setBadge(text, isOn) {
+    el.badgeText.textContent = text;
+    el.badge.className = 'badge ' + (isOn ? 'on' : 'idle');
+  }
+
+  /* ---------- 主循环 ---------- */
+  var WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
+
+  function tick() {
+    var now = ((function () {
+      var m = location.search.match(/simTime=(\d{1,2}):(\d{2})/);
+      if (m) { var d = new Date(); d.setHours(+m[1], +m[2], 0, 0); return d; }
+      return new Date();
+    })());
+    el.today.textContent = now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' +
+      now.getDate() + ' 日 · 星期' + WEEKDAYS[now.getDay()];
+
+    var shift = currentShift(now);
+    if (!shift) {
+      el.money.textContent = '0.00';
+      el.cdLabel.textContent = '上下班时间相同';
+      el.cdTime.textContent = '请检查设置';
+      el.pct.textContent = '0.0%';
+      el.fill.style.width = '0%';
+      el.quip.textContent = '';
+      setBadge('设置有误', false);
+      return;
+    }
+
+    var totalMs = shift.e - shift.s;
+    var dayWage = settings.salary / PAY_DAYS;
+    var hourWage = dayWage / (totalMs / 3600000);
+    var secWage = dayWage / (totalMs / 1000);
+
+    el.kDay.textContent = '¥' + fmtMoney(dayWage);
+    el.kHour.textContent = '¥' + fmtMoney(hourWage);
+    el.kSec.textContent = '¥' + secWage.toFixed(4);
+
+    var elapsed = Math.min(Math.max(now - shift.s, 0), totalMs);
+    var earned = dayWage * (elapsed / totalMs);
+    var progress = elapsed / totalMs;
+
+    el.money.textContent = fmtMoney(earned);
+    el.pct.textContent = (progress * 100).toFixed(1) + '%';
+    el.fill.style.width = (progress * 100).toFixed(2) + '%';
+
+    if (now < shift.s) {
+      setBadge('蓄力中', false);
+      el.cdLabel.textContent = '距离上班还有';
+      el.cdTime.textContent = fmtDuration(shift.s - now);
+      el.quip.textContent = '还没开工,先攒点力气 ☕';
+      document.title = '还没上班 | 打工人时薪看板';
+    } else if (now < shift.e) {
+      setBadge('搬砖中', true);
+      el.cdLabel.textContent = '距离下班还有';
+      el.cdTime.textContent = fmtDuration(shift.e - now);
+      var cups = Math.floor(earned / 15);
+      el.quip.textContent = cups > 0
+        ? '已经赚出 ' + cups + ' 杯 15 元的奶茶 🧋'
+        : '开工啦,奶茶正在路上 🏃';
+      document.title = '¥' + fmtMoney(earned) + ' | 打工人时薪看板';
+    } else {
+      setBadge('已下班', false);
+      el.cdLabel.textContent = '今日份工资已到手';
+      el.cdTime.textContent = '下班啦 🎉';
+      el.quip.textContent = '今天辛苦了,明天继续变富 ✨';
+      document.title = '下班啦 🎉 | 打工人时薪看板';
+    }
+  }
+
+  tick();                    // 打开页面立即开始计算,无需点击
+  setInterval(tick, 250);    // 高频重算,保证秒级跳动不漂移
+})();
+</script>
+
+</body>
+</html>
