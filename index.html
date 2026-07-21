@@ -3,280 +3,311 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FBF7F0">
-<title>ALPHA · 个人基地</title>
+<meta name="theme-color" content="#0F172A">
+<title>ALPHA · AI 全栈开发</title>
 <style>
 /* ===== Reset & Base ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   font-family:'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif;
-  background:#FBF7F0;
-  color:#40382E;
+  background:#0F172A;
+  color:#E2E8F0;
   overflow-x:hidden;
   line-height:1.6;
 }
 
-/* ===== Particle Canvas ===== */
-#particles{
+/* ===== Grid Background ===== */
+#gridBg{
   position:fixed;top:0;left:0;width:100%;height:100%;
   pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(56,189,248,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,189,248,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
 }
 
 /* ===== Nav ===== */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(251,247,240,0.85);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid #F0E7D8;
+  background:rgba(15,23,42,0.9);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(56,189,248,0.12);
   padding:0 24px;
   display:flex;align-items:center;justify-content:space-between;
   height:56px;
 }
 .nav-logo{
   font-family:'Inter','SF Pro Display','Helvetica Neue',sans-serif;
-  font-size:22px;font-weight:900;letter-spacing:6px;
-  color:#40382E;
+  font-size:20px;font-weight:900;letter-spacing:4px;
+  background:linear-gradient(135deg,#38BDF8,#818CF8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
 }
-.nav-links{display:flex;gap:20px;list-style:none}
+.nav-links{display:flex;gap:24px;list-style:none}
 .nav-links a{
   text-decoration:none;font-size:13px;font-weight:500;
-  color:#8C8172;transition:color .2s;
+  color:#94A3B8;transition:color .2s;
 }
-.nav-links a:hover,.nav-links a.active{color:#F4720B}
+.nav-links a:hover,.nav-links a.active{color:#38BDF8}
+.nav-cta{
+  background:linear-gradient(135deg,#38BDF8,#818CF8);
+  color:#fff!important;padding:6px 16px;border-radius:99px;
+  font-weight:600!important;
+}
 
 /* ===== Sections ===== */
 section{position:relative;z-index:1;padding:80px 24px}
-.container{max-width:800px;margin:0 auto}
+.container{max-width:860px;margin:0 auto}
 
 /* ===== Hero ===== */
 .hero-section{
   min-height:100vh;display:flex;align-items:center;justify-content:center;
   text-align:center;padding-top:56px;
 }
-.hero-logo{
+.hero-badge{
+  display:inline-block;padding:6px 18px;border-radius:99px;
+  font-size:13px;font-weight:600;color:#38BDF8;
+  background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.2);
+  margin-bottom:24px;
+}
+.hero-title{
   font-family:'Inter','SF Pro Display','Helvetica Neue',sans-serif;
-  font-size:clamp(64px,15vw,120px);font-weight:900;
-  letter-spacing:clamp(12px,3vw,24px);
-  color:#40382E;margin-bottom:16px;
+  font-size:clamp(36px,8vw,64px);font-weight:900;
+  line-height:1.15;margin-bottom:16px;
+  background:linear-gradient(135deg,#FFFFFF 0%,#94A3B8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
 }
-.hero-line{
-  height:2px;width:60px;background:#F4720B;margin:0 auto 24px;border-radius:1px;
+.hero-sub{
+  font-size:clamp(16px,3vw,20px);color:#64748B;
+  max-width:500px;margin:0 auto 36px;line-height:1.6;
 }
-.typewriter-wrap{
-  font-size:clamp(16px,4vw,22px);color:#8C8172;
-  min-height:2em;display:flex;align-items:center;justify-content:center;gap:4px;
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  display:inline-block;padding:14px 36px;border-radius:99px;
+  font-size:15px;font-weight:700;text-decoration:none;
+  background:linear-gradient(135deg,#38BDF8,#818CF8);
+  color:#fff;box-shadow:0 8px 32px -8px rgba(56,189,248,0.35);
+  transition:transform .2s,box-shadow .2s;
 }
-.typewriter-cursor{
-  display:inline-block;width:2px;height:1.2em;background:#F4720B;
-  animation:blink .8s step-end infinite;vertical-align:text-bottom;
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px -6px rgba(56,189,248,0.45)}
+.btn-ghost{
+  display:inline-block;padding:14px 36px;border-radius:99px;
+  font-size:15px;font-weight:600;text-decoration:none;
+  border:1px solid rgba(56,189,248,0.3);color:#94A3B8;
+  transition:all .2s;
 }
-@keyframes blink{50%{opacity:0}}
+.btn-ghost:hover{border-color:#38BDF8;color:#38BDF8}
 .hero-scroll{
   position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
-  font-size:13px;color:#B3A894;animation:bounce 2s ease-in-out infinite;
+  font-size:13px;color:#475569;animation:bounce 2s ease-in-out infinite;
   cursor:pointer;
 }
 @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
 
-/* ===== Terminal ===== */
-.terminal-section{background:transparent}
-.terminal-box{
-  background:#FFFFFF;border:1px solid #F0E7D8;border-radius:20px;
-  overflow:hidden;box-shadow:0 12px 40px -16px rgba(196,132,66,0.18);
+/* ===== Section titles ===== */
+.section-label{
+  text-align:center;font-size:12px;font-weight:700;letter-spacing:3px;
+  color:#38BDF8;text-transform:uppercase;margin-bottom:12px;
 }
-.terminal-topbar{
-  background:#FDFAF4;border-bottom:1px solid #F0E7D8;
-  padding:12px 18px;display:flex;align-items:center;gap:8px;
-}
-.terminal-dot{width:10px;height:10px;border-radius:50%}
-.terminal-dot.r{background:#FF5F57}.terminal-dot.y{background:#FFBD2E}.terminal-dot.g{background:#28C840}
-.terminal-title{font-size:12px;color:#B3A894;margin-left:8px}
-.terminal-body{
-  padding:20px 24px;min-height:300px;max-height:420px;
-  overflow-y:auto;font-family:'Cascadia Code','Fira Code','Consolas',monospace;
-  font-size:14px;line-height:1.8;
-}
-.terminal-body .line{display:flex;flex-wrap:wrap}
-.terminal-body .prompt{color:#F4720B;margin-right:8px;white-space:nowrap}
-.terminal-body .cmd{color:#40382E;font-weight:600}
-.terminal-body .output{color:#8C8172;margin:4px 0 8px}
-.terminal-body .output .highlight{color:#F4720B;font-weight:600}
-.terminal-body .output .dim{color:#B3A894}
-.terminal-body .output .link{color:#F4720B;text-decoration:underline;cursor:pointer}
-.terminal-input-row{display:flex;align-items:center}
-.terminal-input-row .prompt{flex-shrink:0}
-#terminalInput{
-  flex:1;background:transparent;border:none;outline:none;
-  font:inherit;font-size:14px;color:#40382E;caret-color:#F4720B;
-  min-width:0;
-}
-#terminalInput::placeholder{color:#D4C9B8}
-
-/* ===== Skills ===== */
 .section-title{
-  text-align:center;font-size:clamp(24px,5vw,36px);font-weight:700;
-  color:#40382E;margin-bottom:8px;
+  text-align:center;font-size:clamp(24px,5vw,36px);font-weight:800;
+  color:#F1F5F9;margin-bottom:8px;
 }
 .section-sub{
-  text-align:center;font-size:15px;color:#8C8172;margin-bottom:48px;
+  text-align:center;font-size:15px;color:#64748B;margin-bottom:48px;
 }
-.skills-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  gap:16px;
+
+/* ===== Tech Stack ===== */
+.tech-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:14px;
 }
-.skill-card{
-  background:#FFFFFF;border:1px solid #F0E7D8;border-radius:18px;
-  padding:28px 20px;text-align:center;
-  transition:transform .25s,box-shadow .25s;
-  cursor:default;position:relative;
+.tech-card{
+  background:rgba(30,41,59,0.6);border:1px solid rgba(56,189,248,0.1);
+  border-radius:16px;padding:24px 16px;text-align:center;
+  transition:all .25s;
 }
-.skill-card:hover{
-  transform:translateY(-6px);
-  box-shadow:0 16px 36px -14px rgba(196,132,66,0.22);
+.tech-card:hover{
+  border-color:rgba(56,189,248,0.3);
+  background:rgba(30,41,59,0.9);
+  transform:translateY(-4px);
 }
-.skill-icon{font-size:40px;margin-bottom:12px}
-.skill-name{font-size:16px;font-weight:700;color:#40382E;margin-bottom:4px}
-.skill-desc{font-size:13px;color:#8C8172;line-height:1.5}
+.tech-icon{font-size:36px;margin-bottom:10px}
+.tech-name{font-size:15px;font-weight:700;color:#E2E8F0;margin-bottom:2px}
+.tech-desc{font-size:12px;color:#64748B}
 
 /* ===== Projects ===== */
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .project-card{
-  background:#FFFFFF;border:1px solid #F0E7D8;border-radius:20px;
-  padding:0;overflow:hidden;text-decoration:none;color:inherit;display:block;
-  transition:transform .25s,box-shadow .25s;
+  background:rgba(30,41,59,0.6);border:1px solid rgba(56,189,248,0.1);
+  border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;
+  display:block;transition:all .25s;
 }
 .project-card:hover{
   transform:translateY(-4px);
-  box-shadow:0 16px 40px -14px rgba(196,132,66,0.25);
+  border-color:rgba(56,189,248,0.3);
+  box-shadow:0 16px 48px -16px rgba(56,189,248,0.15);
 }
-.project-img{
-  height:160px;background:linear-gradient(135deg,#FFF3E6 0%,#FDEEDD 100%);
-  display:flex;align-items:center;justify-content:center;
-  font-size:56px;
+.project-preview{
+  height:180px;display:flex;align-items:center;justify-content:center;
+  font-size:64px;position:relative;overflow:hidden;
 }
-.project-info{padding:20px 22px}
-.project-name{font-size:18px;font-weight:700;color:#40382E;margin-bottom:4px}
-.project-desc{font-size:13px;color:#8C8172;line-height:1.5}
+.project-preview.p1{background:linear-gradient(135deg,#0F172A 0%,#1E1B4B 50%,#0F172A 100%)}
+.project-preview.p2{background:linear-gradient(135deg,#1E293B 0%,#0F172A 100%)}
+.project-preview.p3{background:linear-gradient(135deg,#0F172A 0%,#172554 100%)}
+.project-preview.p4{background:linear-gradient(135deg,#1E293B 0%,#1A1A2E 100%)}
+.project-preview::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:60px;
+  background:linear-gradient(transparent,rgba(15,23,42,0.9));
+}
+.project-info{padding:18px 20px}
+.project-name{font-size:17px;font-weight:700;color:#F1F5F9;margin-bottom:4px}
+.project-desc{font-size:13px;color:#64748B;line-height:1.5;margin-bottom:10px}
+.project-tags{display:flex;gap:6px;flex-wrap:wrap}
 .project-tag{
-  display:inline-block;margin-top:10px;font-size:11px;color:#F4720B;
-  background:#FFF3E6;padding:3px 10px;border-radius:99px;font-weight:600;
+  font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;
+  background:rgba(56,189,248,0.1);color:#38BDF8;
 }
+
+/* ===== Services ===== */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.service-card{
+  background:rgba(30,41,59,0.6);border:1px solid rgba(56,189,248,0.1);
+  border-radius:18px;padding:28px 22px;
+  transition:all .25s;
+}
+.service-card:hover{border-color:rgba(56,189,248,0.25)}
+.service-card.featured{
+  border-color:rgba(56,189,248,0.35);
+  background:rgba(56,189,248,0.05);
+  position:relative;
+}
+.service-card.featured::before{
+  content:'🔥 最受欢迎';position:absolute;top:-12px;right:16px;
+  font-size:11px;font-weight:700;color:#0F172A;
+  background:linear-gradient(135deg,#38BDF8,#818CF8);
+  padding:4px 12px;border-radius:99px;
+}
+.service-icon{font-size:32px;margin-bottom:14px}
+.service-name{font-size:17px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.service-desc{font-size:13px;color:#64748B;line-height:1.5;margin-bottom:12px}
+.service-price{font-size:20px;font-weight:800;color:#38BDF8}
+.service-price span{font-size:13px;font-weight:400;color:#64748B}
+
+/* ===== Process ===== */
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.process-step{
+  text-align:center;padding:24px 16px;
+  background:rgba(30,41,59,0.6);border:1px solid rgba(56,189,248,0.08);
+  border-radius:16px;
+}
+.step-num{
+  display:inline-flex;width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,#38BDF8,#818CF8);
+  color:#0F172A;font-size:18px;font-weight:900;
+  align-items:center;justify-content:center;margin-bottom:12px;
+}
+.step-title{font-size:15px;font-weight:700;color:#E2E8F0;margin-bottom:4px}
+.step-desc{font-size:13px;color:#64748B}
+
+/* ===== CTA ===== */
+.cta-section{text-align:center}
+.cta-box{
+  background:rgba(30,41,59,0.6);border:1px solid rgba(56,189,248,0.15);
+  border-radius:24px;padding:48px 24px;max-width:600px;margin:0 auto;
+}
+.cta-title{font-size:24px;font-weight:800;color:#F1F5F9;margin-bottom:8px}
+.cta-desc{font-size:15px;color:#64748B;margin-bottom:28px}
+.cta-contacts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
 /* ===== Footer ===== */
-.footer-section{border-top:1px solid #F0E7D8;text-align:center}
-.social-links{display:flex;justify-content:center;gap:32px;margin-bottom:20px}
-.social-link{
-  text-decoration:none;font-size:15px;color:#8C8172;font-weight:500;
-  transition:color .2s;
-}
-.social-link:hover{color:#F4720B}
-.footer-text{font-size:13px;color:#B3A894}
-.footer-counter{font-size:11px;color:#D4C9B8;margin-top:8px;cursor:default;user-select:none}
-
-/* ===== Confetti Canvas ===== */
-#confettiCanvas{
-  position:fixed;top:0;left:0;width:100%;height:100%;
-  pointer-events:none;z-index:9999;
-}
+.footer-section{border-top:1px solid rgba(56,189,248,0.08);text-align:center}
+.social-links{display:flex;justify-content:center;gap:28px;margin-bottom:16px}
+.social-link{text-decoration:none;font-size:14px;color:#64748B;font-weight:500;transition:color .2s}
+.social-link:hover{color:#38BDF8}
+.footer-text{font-size:13px;color:#475569}
 
 /* ===== Responsive ===== */
 @media(max-width:640px){
-  .nav-links{gap:12px}
+  .nav-links{gap:14px}
   .nav-links a{font-size:11px}
-  .skills-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .skill-card{padding:20px 12px}
-  .skill-icon{font-size:30px}
-  .terminal-body{font-size:13px;padding:16px}
+  .hero-btns{flex-direction:column;align-items:center}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<!-- 粒子背景 -->
-<canvas id="particles"></canvas>
-
-<!-- 彩纸画布 -->
-<canvas id="confettiCanvas"></canvas>
+<div id="gridBg"></div>
 
 <!-- 导航栏 -->
 <nav>
   <span class="nav-logo">ALPHA</span>
   <ul class="nav-links">
-    <li><a href="#home">首页</a></li>
-    <li><a href="#terminal">终端</a></li>
-    <li><a href="#skills">技能</a></li>
-    <li><a href="#projects">项目</a></li>
+    <li><a href="#projects">作品</a></li>
+    <li><a href="#services">服务</a></li>
+    <li><a href="#process">流程</a></li>
+    <li><a href="#contact" class="nav-cta">联系我</a></li>
   </ul>
 </nav>
 
 <!-- Hero -->
 <section class="hero-section" id="home">
   <div>
-    <div class="hero-logo">ALPHA</div>
-    <div class="hero-line"></div>
-    <div class="typewriter-wrap">
-      <span id="typewriterText"></span>
-      <span class="typewriter-cursor"></span>
+    <div class="hero-badge">🤖 AI 辅助开发 · 效率翻倍 · 价格减半</div>
+    <h1 class="hero-title">用 AI 帮你<br>更快更好地写代码</h1>
+    <p class="hero-sub">
+      全栈开发者，重度 Claude Code 用户。<br>
+      AI 让我效率提升 5 倍，我把省下的时间 —— 让利给你。
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">💬 聊一聊你的需求</a>
+      <a href="#projects" class="btn-ghost">看看我的作品 →</a>
     </div>
   </div>
-  <div class="hero-scroll" onclick="document.getElementById('terminal').scrollIntoView()">
-    ↓ 往下看
-  </div>
+  <div class="hero-scroll" onclick="document.getElementById('projects').scrollIntoView()">↓ 往下看</div>
 </section>
 
-<!-- 交互终端 -->
-<section id="terminal">
+<!-- 技术栈 -->
+<section id="tech">
   <div class="container">
-    <h2 class="section-title">💻 跟我聊聊</h2>
-    <p class="section-sub">这是一个真的可以打命令的终端哦</p>
-    <div class="terminal-box">
-      <div class="terminal-topbar">
-        <span class="terminal-dot r"></span>
-        <span class="terminal-dot y"></span>
-        <span class="terminal-dot g"></span>
-        <span class="terminal-title">alpha@home ~ </span>
+    <div class="section-label">Tech Stack</div>
+    <h2 class="section-title">我能用什么帮你</h2>
+    <p class="section-sub">这些是我日常使用的技术，AI 加持下效率翻倍</p>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-icon">🌐</div>
+        <div class="tech-name">Web 前端</div>
+        <div class="tech-desc">HTML/CSS/JS 原生开发，不依赖框架也能做出好页面</div>
       </div>
-      <div class="terminal-body" id="terminalBody">
-        <div class="line output dim">欢迎来到 ALPHA 的个人基地！输入 <span class="highlight">help</span> 看看能做什么 👇</div>
-        <div class="line output dim">━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
+      <div class="tech-card">
+        <div class="tech-icon">🐍</div>
+        <div class="tech-name">Python</div>
+        <div class="tech-desc">自动化脚本、数据采集、工具开发，当天交付</div>
       </div>
-      <div style="padding:0 24px 16px;border-top:1px solid #F0E7D8">
-        <div class="terminal-input-row" style="padding-top:12px">
-          <span class="prompt">❯</span>
-          <input type="text" id="terminalInput" placeholder="输入命令..." autofocus autocomplete="off" spellcheck="false">
-        </div>
+      <div class="tech-card">
+        <div class="tech-icon">🤖</div>
+        <div class="tech-name">Claude Code</div>
+        <div class="tech-desc">地表最强 AI 编程助手深度使用，开发效率 5x</div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 技能 -->
-<section id="skills">
-  <div class="container">
-    <h2 class="section-title">🛠️ 我会这些</h2>
-    <p class="section-sub">一个被 AI 赋能的全干程序员</p>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-icon">🤖</div>
-        <div class="skill-name">AI 编程</div>
-        <div class="skill-desc">Claude Code / Cursor 深度玩家，一句话写完整项目</div>
+      <div class="tech-card">
+        <div class="tech-icon">🎨</div>
+        <div class="tech-name">动效开发</div>
+        <div class="tech-desc">Canvas 动画、粒子特效、交互体验，让产品会说话</div>
       </div>
-      <div class="skill-card">
-        <div class="skill-icon">🎬</div>
-        <div class="skill-name">视频制作</div>
-        <div class="skill-desc">从脚本到成片全流程，AI 辅助高效产出</div>
+      <div class="tech-card">
+        <div class="tech-icon">📱</div>
+        <div class="tech-name">小程序</div>
+        <div class="tech-desc">微信小程序前端开发，快速出活</div>
       </div>
-      <div class="skill-card">
-        <div class="skill-icon">⚡</div>
-        <div class="skill-name">效率黑客</div>
-        <div class="skill-desc">自动化一切可自动化的，把重复劳动交给脚本</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🌐</div>
-        <div class="skill-name">全栈开发</div>
-        <div class="skill-desc">前端后端一把梭，一个人就是一支队伍</div>
+      <div class="tech-card">
+        <div class="tech-icon">⚡</div>
+        <div class="tech-name">API 对接</div>
+        <div class="tech-desc">第三方服务集成、数据接口开发、支付/地图/AI</div>
       </div>
     </div>
   </div>
@@ -285,32 +316,151 @@ section{position:relative;z-index:1;padding:80px 24px}
 <!-- 项目 -->
 <section id="projects">
   <div class="container">
-    <h2 class="section-title">📦 我的项目</h2>
-    <p class="section-sub">每个都是真家伙，点开就能玩</p>
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">我做过的东西</h2>
+    <p class="section-sub">每个都是真实项目，点击可体验</p>
     <div class="projects-grid">
       <a href="https://alphayz322.github.io/demo/dashboard.html" class="project-card" target="_blank">
-        <div class="project-img">💰</div>
+        <div class="project-preview p1">💰</div>
         <div class="project-info">
           <div class="project-name">打工人时薪看板</div>
-          <div class="project-desc">实时显示今天赚了多少、距离下班还有多久，打工人的精神氮泵</div>
-          <span class="project-tag">在线体验</span>
+          <div class="project-desc">实时计算时薪、下班倒计时、收入追踪。前端纯手写，响应式布局。</div>
+          <div class="project-tags">
+            <span class="project-tag">HTML/CSS/JS</span>
+            <span class="project-tag">数据可视化</span>
+            <span class="project-tag">响应式</span>
+          </div>
         </div>
       </a>
-      <a href="https://alphayz322.github.io/wechat.html" class="project-card" target="_blank">
-        <div class="project-img">📝</div>
+      <a href="https://alphayz322.github.io/" class="project-card" target="_blank">
+        <div class="project-preview p2">✨</div>
         <div class="project-info">
-          <div class="project-name">Prompt 模板库</div>
-          <div class="project-desc">精选 Claude Code 提示词模板，拷走即用，效率翻倍</div>
-          <span class="project-tag">免费领取</span>
+          <div class="project-name">赛博个人主页</div>
+          <div class="project-desc">暗色科技风个人主页，Canvas 烟花彩蛋、交互终端、粒子背景、3D 卡片。</div>
+          <div class="project-tags">
+            <span class="project-tag">Canvas 动画</span>
+            <span class="project-tag">交互设计</span>
+            <span class="project-tag">暗色主题</span>
+          </div>
         </div>
       </a>
       <div class="project-card" style="cursor:default">
-        <div class="project-img">🚧</div>
+        <div class="project-preview p3">🎬</div>
         <div class="project-info">
-          <div class="project-name">更多项目开发中</div>
-          <div class="project-desc">永远在捣鼓新东西，这个位置给你留着</div>
-          <span class="project-tag">敬请期待</span>
+          <div class="project-name">AI 科普动画</div>
+          <div class="project-desc">HTML Canvas 动画视频，9 场景切换，打字机效果，1080x1920 竖屏。</div>
+          <div class="project-tags">
+            <span class="project-tag">Canvas 动画</span>
+            <span class="project-tag">视频制作</span>
+            <span class="project-tag">Playwright</span>
+          </div>
         </div>
+      </div>
+      <div class="project-card" style="cursor:default">
+        <div class="project-preview p4">🚀</div>
+        <div class="project-info">
+          <div class="project-name">你的项目放这里</div>
+          <div class="project-desc">正在接新项目中。告诉我你的需求，这个位置下一个展示的就是你的产品。</div>
+          <div class="project-tags">
+            <span class="project-tag">等你来</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 服务与定价 -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">Services</div>
+    <h2 class="section-title">我能帮你做什么</h2>
+    <p class="section-sub">AI 辅助开发，交付快、价格公道、源码全给</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🖥️</div>
+        <div class="service-name">企业官网 / 个人主页</div>
+        <div class="service-desc">响应式设计，手机PC自适应，SEO友好，含域名部署上线</div>
+        <div class="service-price">¥200<span> 起</span></div>
+      </div>
+      <div class="service-card featured">
+        <div class="service-icon">⚡</div>
+        <div class="service-name">Python 脚本开发</div>
+        <div class="service-desc">自动化办公、数据采集、文件批处理，帮你把重复劳动交给脚本</div>
+        <div class="service-price">¥100<span> 起</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <div class="service-name">Bug 修复 / 功能修改</div>
+        <div class="service-desc">网站/脚本/小程序出问题了？快速排查修复，AI辅助定位</div>
+        <div class="service-price">¥50<span> 起</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <div class="service-name">小程序前端</div>
+        <div class="service-desc">微信小程序页面开发，界面还原，交互实现</div>
+        <div class="service-price">¥300<span> 起</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">页面动效 / 交互</div>
+        <div class="service-desc">Canvas 动画、粒子特效、SVG 动效，让页面更有灵魂</div>
+        <div class="service-price">¥150<span> 起</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <div class="service-name">Claude Code 安装指导</div>
+        <div class="service-desc">远程帮装+配置，30分钟上手。送 Prompt 模板库</div>
+        <div class="service-price">¥49<span> /次</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 流程 -->
+<section id="process">
+  <div class="container">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">怎么合作</h2>
+    <p class="section-sub">简单四步，不费劲</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div class="step-title">你描述需求</div>
+        <div class="step-desc">告诉我你要什么，能参考的链接/截图发过来更好</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div class="step-title">我报价+工期</div>
+        <div class="step-desc">10分钟内给评估，价格透明，不坐地起价</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div class="step-title">定金→开发→预览</div>
+        <div class="step-desc">收30%定金开工，完成后发预览链接给你验收</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <div class="step-title">付尾款→交付源码</div>
+        <div class="step-desc">验收满意付尾款，源码全部给你，含1个月免费维护</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section id="contact">
+  <div class="container">
+    <div class="cta-box">
+      <div class="section-label">Contact</div>
+      <div class="cta-title">有需求？直接聊</div>
+      <p class="cta-desc">
+        不催单、不群发、不推销。<br>
+        告诉我你想做什么，能做我就报价，不能做我也直说。
+      </p>
+      <div class="cta-contacts">
+        <a href="https://alphayz322.github.io/wechat.html" class="btn-primary" target="_blank">💬 加微信聊</a>
+        <a href="https://x.com/alpahyca" class="btn-ghost" target="_blank">𝕏 私信我</a>
       </div>
     </div>
   </div>
@@ -324,76 +474,11 @@ section{position:relative;z-index:1;padding:80px 24px}
       <a href="https://github.com/Alphayz322" class="social-link" target="_blank">🐙 GitHub</a>
       <a href="https://alphayz322.github.io/wechat.html" class="social-link" target="_blank">💬 微信</a>
     </div>
-    <p class="footer-text">© 2025 ALPHA · 让 AI 替你加班</p>
-    <p class="footer-counter" id="footerCounter">你已经发现这里了 👀</p>
+    <p class="footer-text">© 2026 ALPHA · AI 辅助全栈开发 · 让 AI 替你写代码</p>
   </div>
 </footer>
 
 <script>
-// ===== 粒子背景 =====
-(function(){
-  const canvas = document.getElementById('particles');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  const MAX = 50;
-
-  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
-  window.addEventListener('resize',resize);resize();
-
-  class Particle{
-    constructor(){this.reset(true)}
-    reset(init){
-      this.x=Math.random()*canvas.width;
-      this.y=init?Math.random()*canvas.height:canvas.height+20;
-      this.r=Math.random()*2.5+1;
-      this.vx=(Math.random()-0.5)*0.3;
-      this.vy=-(Math.random()*0.4+0.15);
-      this.o=Math.random()*0.4+0.1;
-    }
-    update(){
-      this.x+=this.vx;this.y+=this.vy;
-      if(this.y<-20||this.x<-20||this.x>canvas.width+20)this.reset(false);
-    }
-    draw(){
-      ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(244,114,11,${this.o})`;ctx.fill();
-    }
-  }
-
-  for(let i=0;i<MAX;i++)particles.push(new Particle());
-
-  function animate(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    particles.forEach(p=>{p.update();p.draw()});
-    requestAnimationFrame(animate);
-  }
-  animate();
-})();
-
-// ===== 打字机动画 =====
-(function(){
-  const texts = [
-    '让 AI 替你写代码 🤖',
-    '一个人就是一支队伍 ⚡',
-    '欢迎来到我的个人基地 🏠',
-  ];
-  let ti=0,ci=0,isDeleting=false;
-  const el=document.getElementById('typewriterText');
-  function type(){
-    const current=texts[ti];
-    if(isDeleting){
-      el.textContent=current.substring(0,ci-1);ci--;
-      if(ci===0){isDeleting=false;ti=(ti+1)%texts.length;setTimeout(type,400);return}
-      setTimeout(type,40);
-    }else{
-      el.textContent=current.substring(0,ci+1);ci++;
-      if(ci===current.length){setTimeout(()=>{isDeleting=true;type()},2000);return}
-      setTimeout(type,80+Math.random()*40);
-    }
-  }
-  type();
-})();
-
 // ===== 导航高亮 =====
 (function(){
   const sections=document.querySelectorAll('section[id]');
@@ -405,216 +490,30 @@ section{position:relative;z-index:1;padding:80px 24px}
   });
 })();
 
-// ===== 交互终端 =====
+// ===== 数字递增动画 =====
 (function(){
-  const body=document.getElementById('terminalBody');
-  const input=document.getElementById('terminalInput');
-  let cmdHistory=[],histIdx=-1;
-
-  const commands={
-    help:()=>
-      `<div class="output">可用命令：<br>
-      <span class="highlight">whoami</span> — 我是谁<br>
-      <span class="highlight">skills</span> — 我会什么<br>
-      <span class="highlight">projects</span> — 我的项目<br>
-      <span class="highlight">joke</span> — 来个程序员笑话<br>
-      <span class="highlight">coffee</span> — 来杯咖啡<br>
-      <span class="highlight">secret</span> — 试试看 😏<br>
-      <span class="highlight">clear</span> — 清屏<br>
-      <span class="highlight">help</span> — 显示此帮助</div>`,
-    whoami:()=>
-      `<div class="output">我是 <span class="highlight">ALPHA</span>，一个被 AI 改变了工作方式的程序员。<br>
-      白天写代码，晚上做视频，周末捣鼓新玩意。<br>
-      相信 <span class="highlight">AI 不是来取代你的，是来替你加班的</span>。</div>`,
-    skills:()=>
-      `<div class="output">🧰 技能树：<br>
-      • <span class="highlight">AI 编程</span> — Claude Code / Cursor 深度使用<br>
-      • <span class="highlight">Web 全栈</span> — HTML/CSS/JS + Python 后端<br>
-      • <span class="highlight">视频创作</span> — 脚本→录制→剪辑 全流程<br>
-      • <span class="highlight">自动化</span> — 能交给脚本的绝不手动干</div>`,
-    projects:()=>
-      `<div class="output">📦 作品集：<br>
-      • <span class="link" onclick="document.getElementById('projects').scrollIntoView()">打工人时薪看板</span> — 实时时薪计算器<br>
-      • <span class="highlight">Prompt 模板库</span> — 精选 AI 提示词<br>
-      • <span class="dim">更多项目正在赶工中...</span></div>`,
-    joke:()=>{
-      const jokes=[
-        '一个程序员走进酒吧，点了 1 杯酒，又点了 0 杯酒，又点了 1 杯酒……服务员说"你在干嘛？"<br>程序员说："我在用二分法找你这里最贵的酒。"',
-        '为什么程序员总是搞混圣诞节和万圣节？<br>因为 Oct 31 == Dec 25',
-        '程序员最怕什么？<br>怕老婆说"你不是会修电脑吗？"',
-        'AI 会对程序员说：<br>"别担心，我不是来取代你的。我是来让你写更多的 bug 的。"',
-      ];
-      return `<div class="output">${jokes[Math.floor(Math.random()*jokes.length)]}</div>`;
-    },
-    coffee:()=>
-      `<div class="output">☕ 正在冲泡手磨咖啡...<br>
-      <span class="dim">（假装有咖啡机的声音）</span><br>
-      你的咖啡好了！今天也是充满 bug...啊不，充满能量的一天！💪<br>
-      <span class="dim">已累计喝了 <span id="coffeeCount">?</span> 杯虚拟咖啡</span></div>`,
-    secret:()=>{
-      triggerConfetti();
-      return `<div class="output">🎉 <span class="highlight">你发现了彩蛋！</span><br>
-      其实这个网站是用 <span class="highlight">纯手写 HTML/CSS/JS</span> 做的，<br>
-      没有任何框架，没有构建工具，就是一个文件。<br>
-      <span class="dim">简单就是美 ✨</span></div>`;
-    },
-    clear:()=>{body.innerHTML='';return''},
-    hello:()=>
-      `<div class="output">嘿！你好呀 👋<br>
-      欢迎来我的小站逛逛。有什么想聊的？</div>`,
-    hi:()=>commands.hello(),
-    '':()=>'',
-  };
-
-  function addLine(cmd,outputHtml){
-    const l1=document.createElement('div');l1.className='line';
-    l1.innerHTML=`<span class="prompt">❯</span><span class="cmd">${escapeHtml(cmd)}</span>`;
-    body.appendChild(l1);
-    if(outputHtml){
-      const l2=document.createElement('div');l2.className='line';
-      l2.innerHTML=outputHtml;body.appendChild(l2);
-    }
-    body.scrollTop=body.scrollHeight;
-  }
-
-  function escapeHtml(s){
-    const d=document.createElement('div');d.textContent=s;return d.innerHTML;
-  }
-
-  function handleCmd(raw){
-    const cmd=raw.trim().toLowerCase();
-    let output='';
-    if(cmd in commands){
-      output=commands[cmd]();
-    }else if(cmd){
-      output=`<div class="output"><span class="dim">未知命令：</span>${escapeHtml(cmd)}<br><span class="dim">输入 </span><span class="highlight">help</span><span class="dim"> 查看可用命令</span></div>`;
-    }
-    addLine(raw,output);
-    // 更新咖啡计数
-    if(cmd==='coffee'){
-      const c=parseInt(localStorage.getItem('alpha-coffee')||'0')+1;
-      localStorage.setItem('alpha-coffee',c);
-      const el=document.getElementById('coffeeCount');
-      if(el)el.textContent=c;
-    }
-  }
-
-  input.addEventListener('keydown',e=>{
-    if(e.key==='Enter'){
-      const val=input.value;
-      if(val.trim()){
-        cmdHistory.push(val);
-        histIdx=cmdHistory.length;
-        handleCmd(val);
+  const cards=document.querySelectorAll('.service-card,.project-card,.tech-card,.process-step');
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.opacity='1';
+        e.target.style.transform='translateY(0)';
       }
-      input.value='';
-    }else if(e.key==='ArrowUp'){
-      e.preventDefault();
-      if(histIdx>0){histIdx--;input.value=cmdHistory[histIdx]}
-    }else if(e.key==='ArrowDown'){
-      e.preventDefault();
-      if(histIdx<cmdHistory.length-1){histIdx++;input.value=cmdHistory[histIdx]}
-      else{histIdx=cmdHistory.length;input.value=''}
-    }
-  });
-
-  // 点击终端区域聚焦输入框
-  body.addEventListener('click',()=>input.focus());
-})();
-
-// ===== Konami Code → Confetti =====
-(function(){
-  const KONAMI=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
-  let buf=[];
-  document.addEventListener('keydown',e=>{
-    buf.push(e.code);if(buf.length>KONAMI.length)buf.shift();
-    if(buf.join(',')===KONAMI.join(',')){
-      triggerConfetti();
-      buf=[];
-    }
+    });
+  },{threshold:0.1});
+  cards.forEach(card=>{
+    card.style.opacity='0';
+    card.style.transform='translateY(20px)';
+    card.style.transition='all .5s ease-out';
+    observer.observe(card);
   });
 })();
 
-// ===== Confetti =====
-function triggerConfetti(){
-  const canvas=document.getElementById('confettiCanvas');
-  const ctx=canvas.getContext('2d');
-  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
-
-  const colors=['#F4720B','#FFA149','#FFBD2E','#28C840','#FF5F57','#5E5CE6','#FFD60A','#FFFFFF'];
-  const particles=[];
-  for(let i=0;i<200;i++){
-    particles.push({
-      x:canvas.width/2+Math.random()*200-100,
-      y:canvas.height/2+Math.random()*100-50,
-      vx:(Math.random()-0.5)*16,
-      vy:-(Math.random()*12+4),
-      w:Math.random()*10+5,
-      h:Math.random()*6+3,
-      color:colors[Math.floor(Math.random()*colors.length)],
-      rot:Math.random()*360,
-      rotV:(Math.random()-0.5)*10,
-      g:0.25+Math.random()*0.2,
-      life:1,
-    });
-  }
-
-  function draw(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    let alive=false;
-    particles.forEach(p=>{
-      p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.rot+=p.rotV;
-      p.life-=0.008;
-      if(p.life<=0)return;alive=true;
-      ctx.save();
-      ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
-      ctx.globalAlpha=p.life;
-      ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
-      ctx.restore();
-    });
-    if(alive)requestAnimationFrame(draw);
-    else ctx.clearRect(0,0,canvas.width,canvas.height);
-  }
-  draw();
-}
-
-// ===== 页脚隐藏计数器 =====
+// ===== 网格背景视差 =====
 (function(){
-  let clicks=parseInt(localStorage.getItem('alpha-footer-clicks')||'0');
-  const el=document.getElementById('footerCounter');
-  const msgs=[
-    '你已经发现这里了 👀',
-    '你又点了一下...行吧',
-    '第三次了，你真的很闲吗？',
-    '好吧，既然你这么执着',
-    '第5次！要不要试试 ↑↑↓↓←→←→BA？',
-    '还在点...',
-    '你是来测试我的耐心的对吧',
-    '快了快了，快触发什么了',
-    '再点一次试试？',
-    '🎉 恭喜！你浪费了10次点击！什么也没发生！',
-  ];
-  el.addEventListener('click',()=>{
-    clicks++;localStorage.setItem('alpha-footer-clicks',clicks);
-    const idx=Math.min(clicks-1,msgs.length-1);
-    el.textContent=msgs[idx];
-    if(idx===9)el.style.color='#F4720B';
-  });
-  if(clicks>0&&clicks<=msgs.length)el.textContent=msgs[Math.min(clicks-1,msgs.length-1)];
-})();
-
-// ===== 卡片3D微倾斜 =====
-(function(){
-  document.querySelectorAll('.skill-card,.project-card').forEach(card=>{
-    card.addEventListener('mousemove',e=>{
-      const rect=card.getBoundingClientRect();
-      const x=(e.clientX-rect.left)/rect.width-0.5;
-      const y=(e.clientY-rect.top)/rect.height-0.5;
-      card.style.transform=`perspective(600px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`;
-    });
-    card.addEventListener('mouseleave',()=>{
-      card.style.transform='';
-    });
+  const grid=document.getElementById('gridBg');
+  window.addEventListener('scroll',()=>{
+    grid.style.transform=`translateY(${window.scrollY*0.03}px)`;
   });
 })();
 </script>
